@@ -1,12 +1,15 @@
 import random
 import tkinter as tk
 
+"""Snake Game using Tkinter"""
+
 row = 25
 col = 25
 tile_size = 25
 window_width = col * tile_size
 window_height = row * tile_size
 
+# Tile class to represent the position of the snake and food
 class Tile:
     def __init__(self, x, y):
         self.x = x
@@ -29,7 +32,7 @@ screen_width = window.winfo_screenwidth()
 screen_height = window.winfo_screenheight()
 window.geometry(f"{window_width}x{window_height}+{(screen_width - window_width) // 2}+{(screen_height - window_height) // 2}")
 
-
+# Initialize the snake and food
 snake = Tile(5*tile_size,5*tile_size)
 food = Tile(10*tile_size,10*tile_size)
 snake_body = []
@@ -37,6 +40,7 @@ velocity_x = 0
 velocity_y = 0
 game_over = False
 score = 0
+
 
 # Function to change the direction of the snake based on key presses
 def change_direction(event):
@@ -58,6 +62,8 @@ def change_direction(event):
         velocity_x = 1
         velocity_y = 0
 
+
+# Function to move the snake and handle game logic
 def move_snake():
     global snake, food, snake_body, game_over, score
 
@@ -95,12 +101,13 @@ def move_snake():
     snake.y += velocity_y*tile_size
 
 
+# Function to draw the snake, food, and game over message
 def draw_snake():
     global snake, food, snake_body, game_over, score
     move_snake()
     canvas.delete("all")
 
-    
+    # Draw food and snake
     canvas.create_rectangle(food.x, food.y, food.x + tile_size, food.y + tile_size, fill="red")
     canvas.create_rectangle(snake.x, snake.y, snake.x + tile_size, snake.y + tile_size, fill="lime green")
 
@@ -115,7 +122,7 @@ def draw_snake():
 
     window.after(100, draw_snake)
 
-
+# Start the game loop
 draw_snake()
 window.bind("<KeyRelease>", change_direction)
 window.mainloop()
